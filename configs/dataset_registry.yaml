@@ -1,0 +1,12 @@
+version: 1
+datasets:
+  uci_eld: {group: end_user, adapter: uci_eld, status: ready}
+  pecan_street: {group: end_user, adapter: pecan_street, status: ready}
+  ausgrid: {group: end_user, adapter: ausgrid, status: ready}
+  bdg2: {group: whole_building, adapter: bdg2, status: ready}
+  i_blend: {group: whole_building, adapter: i_blend, status: ready_derived}
+  heew: {group: whole_building, adapter: heew, status: ready, nodes: 147, interval: 1H, rows_per_node: 78888,
+         time_range: [2014-01-01T00:00:00, 2022-12-31T23:00:00]}
+  gefcom2012: {group: grid_area, adapter: gefcom2012, status: ready}
+  pjm: {group: grid_area, adapter: pjm, status: ready}
+  eia930: {group: grid_area, adapter: eia930, status: ready}

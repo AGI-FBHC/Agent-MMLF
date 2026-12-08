@@ -1,0 +1,147 @@
+
+# ==========================================
+# MMLF 项目配置文件
+# ==========================================
+
+# 项目根目录配置
+project:
+  root_dir: "${PROJECT_ROOT}"
+  data_dir: "${PROJECT_ROOT}/datasets"
+  raw_data_dir: "${PROJECT_ROOT}/datasets/raw"
+  processed_data_dir: "${PROJECT_ROOT}/datasets/processed"
+  experiments_dir: "${PROJECT_ROOT}/src/experiments"
+  checkpoints_dir: "${PROJECT_ROOT}/src/experiments/checkpoints"
+  results_dir: "${PROJECT_ROOT}/src/experiments/results"
+  figures_dir: "${PROJECT_ROOT}/src/experiments/figures"
+  logs_dir: "${PROJECT_ROOT}/src/experiments/logs"
+
+# 数据集配置
+datasets:
+  uci_eld:
+    name: "UCI Electricity Load Diagrams 2011-2014"
+    description: "370 customers at 15-minute resolution"
+    data_dir: "${PROJECT_ROOT}/datasets/raw/end_user/uci_eld/source"
+    file_name: "electricity_load_2011_2014_full.parquet"
+    processor: "uci_eld"
+    seq_len: 672
+    pred_len: 96
+    exog_dim: 4
+    steps_per_day: 96
+    steps_per_week: 672
+    spatial_nodes: 370
+    batch_size: 16
+    feature_dim: 64
+    learning_rate: 0.0001
+    epochs: 60
+    patience: 12
+    num_workers: 0
+
+  gefcom2012:
+    name: "GEFCom2012 Load Dataset"
+    description: "全球负荷预测竞赛2012数据集（多区域级）"
+    data_dir: "${PROJECT_ROOT}/datasets/raw/grid_area/gefcom2012/source"
+    processor: "gefcom"
+    seq_len: 168
+    pred_len: 24
+    exog_dim: 4
+    steps_per_day: 24
+    steps_per_week: 168
+    supported_views:
+      - "temporal"
+      - "exogenous"
+      - "spatial"
+    optional_views:
+      - "semantic"
+    spatial_nodes: 20
+    batch_size: 16
+    feature_dim: 64
+    learning_rate: 0.0001
+    epochs: 60
+    patience: 12
+    zones: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    main_zone: 1
+    stations: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    main_station: 1
+    use_wind_data: false
+
+  pjm:
+    name: "PJM Hourly Load Dataset"
+    description: "美国PJM互联电网12个区域负荷数据集"
+    data_dir: "${PROJECT_ROOT}/datasets/raw/grid_area/pjm/source"
+    processor: "pjm"
+    seq_len: 168
+    pred_len: 24
+    exog_dim: 5
+    steps_per_day: 24
+    steps_per_week: 168
+    supported_views:
+      - "temporal"
+      - "exogenous"
+      - "spatial"
+    optional_views:
+      - "semantic"
+    spatial_nodes: 10
+    batch_size: 16
+    feature_dim: 64
+    learning_rate: 0.0001
+    epochs: 60
+    patience: 12
+    regions:
+      - "AEP"
+      - "COMED"
+      - "DAYTON"
+      - "DEOK"
+      - "DOM"
+      - "DUQ"
+      - "EKPC"
+      - "FE"
+      - "PJME"
+      - "PJMW"
+
+# 模型配置
+model:
+  mmlf:
+    name: "MMLF (Multi-Scale Multi-View Collaborative Framework)"
+    tcn_channels:
+      - 32
+      - 64
+      - 64
+    tcn_kernel_size: 3
+    dropout: 0.3
+
+# 训练配置
+training:
+  default:
+    optimizer: "AdamW"
+    weight_decay: 0.15
+    scheduler: "cosine"
+    warmup_epochs: 5
+    clip_grad: 1.0
+    train_ratio: 0.8
+    val_ratio: 0.1
+    device: "auto"
+
+# 评价指标配置
+metrics:
+  absolute:
+    - "MAE"
+    - "MSE"
+    - "RMSE"
+  relative:
+    - "MAPE"
+    - "sMAPE"
+    - "MASE"
+  trend:
+    - "R2"
+    - "CORR"
+    - "DA"
+
+
+# 不确定性预测配置
+uncertainty:
+  enabled: true
+  quantiles: [0.05, 0.10, 0.50, 0.90, 0.95]
+  pinball_weight: 0.2
+  alignment_weight: 0.1
+  calibration: conformal
+  alpha: 0.1

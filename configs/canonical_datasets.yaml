@@ -1,0 +1,316 @@
+version: 1
+datasets:
+  uci_eld:
+    name: UCI Electricity Load Diagrams 2011-2014
+    group: end_user
+    adapter: uci_eld
+    data_dir: ${PROJECT_ROOT}/datasets/raw/end_user/uci_eld/source
+    freq: 15min
+    seq_len: 672
+    pred_len: 96
+    steps_per_day: 96
+    steps_per_week: 672
+    exog_mode: onehot
+    exog_dim: 117
+    target_type: aggregate
+    aggregate_mode: all
+    train_target_rotation: false
+    evaluate_all_nodes: false
+    batch_size: 16
+    feature_dim: 64
+    learning_rate: 0.0001
+    epochs: 60
+    patience: 12
+    train_samples_per_epoch: 100000
+    num_workers: 0
+    semantic:
+      enabled: true
+      quality: identity
+    graph:
+      top_k: 10
+      corr_weight: 1.0
+      semantic_weight: 0.25
+      hierarchy_weight: 0.0
+    country: BE
+  pecan_street:
+    name: Pecan Street Dataport
+    group: end_user
+    adapter: pecan_street
+    data_dir: ${PROJECT_ROOT}/datasets/raw/end_user/pecan_street/source
+    freq: 15min
+    seq_len: 672
+    pred_len: 96
+    steps_per_day: 96
+    steps_per_week: 672
+    exog_mode: onehot
+    exog_dim: 117
+    target_type: aggregate
+    aggregate_mode: all
+    train_target_rotation: false
+    evaluate_all_nodes: false
+    batch_size: 16
+    feature_dim: 64
+    learning_rate: 0.0001
+    epochs: 60
+    patience: 12
+    train_samples_per_epoch: 100000
+    num_workers: 0
+    semantic:
+      enabled: true
+      quality: rich
+    graph:
+      top_k: 10
+      corr_weight: 1.0
+      semantic_weight: 0.5
+      hierarchy_weight: 0.0
+    country: US
+  ausgrid:
+    name: Ausgrid Smart Meter Dataset
+    group: end_user
+    adapter: ausgrid
+    data_dir: ${PROJECT_ROOT}/datasets/raw/end_user/ausgrid/source
+    freq: 30min
+    seq_len: 336
+    pred_len: 48
+    steps_per_day: 48
+    steps_per_week: 336
+    exog_mode: onehot
+    exog_dim: 69
+    target_type: aggregate
+    aggregate_mode: all
+    train_target_rotation: false
+    evaluate_all_nodes: false
+    batch_size: 16
+    feature_dim: 64
+    learning_rate: 0.0001
+    epochs: 60
+    patience: 12
+    train_samples_per_epoch: 100000
+    num_workers: 0
+    semantic:
+      enabled: true
+      quality: group
+    graph:
+      top_k: 10
+      corr_weight: 1.0
+      semantic_weight: 0.5
+      hierarchy_weight: 0.25
+      hierarchy_source: postcode
+    country: AU
+  bdg2:
+    name: Building Data Genome Project 2
+    group: whole_building
+    adapter: bdg2
+    data_dir: ${PROJECT_ROOT}/datasets/raw/whole_building/bdg2/source
+    freq: 1h
+    seq_len: 168
+    pred_len: 24
+    steps_per_day: 24
+    steps_per_week: 168
+    exog_mode: onehot
+    exog_dim: 65
+    target_type: node
+    target_node: Hog_office_Bill
+    train_target_rotation: true
+    evaluate_all_nodes: false
+    batch_size: 8
+    feature_dim: 64
+    learning_rate: 0.0001
+    epochs: 60
+    patience: 12
+    train_samples_per_epoch: 100000
+    num_workers: 0
+    weather:
+      enabled: true
+      file: weather.csv
+      align_column: timestamp
+      site_column: site_id
+      variables:
+      - airTemperature
+      - dewTemperature
+      - windSpeed
+      - precipDepth1HR
+      bins: 5
+    semantic:
+      enabled: true
+      quality: rich
+    graph:
+      top_k: 10
+      corr_weight: 1.0
+      semantic_weight: 0.5
+      hierarchy_weight: 0.5
+      hierarchy_source: bdg2_site
+    country: GB
+  i_blend:
+    name: I-BLEND Campus Dataset
+    group: whole_building
+    adapter: i_blend
+    data_dir: ${PROJECT_ROOT}/datasets/raw/whole_building/i_blend/source
+    freq: 1h
+    seq_len: 168
+    pred_len: 24
+    steps_per_day: 24
+    steps_per_week: 168
+    exog_mode: onehot
+    exog_dim: 45
+    target_type: node
+    target_node: Academic
+    train_target_rotation: true
+    evaluate_all_nodes: false
+    batch_size: 16
+    feature_dim: 64
+    learning_rate: 0.0001
+    epochs: 60
+    patience: 12
+    train_samples_per_epoch: 100000
+    num_workers: 0
+    semantic:
+      enabled: true
+      quality: group
+    graph:
+      top_k: 7
+      corr_weight: 1.0
+      semantic_weight: 0.5
+      hierarchy_weight: 0.0
+    country: IN
+  heew:
+    name: HEEW Full Release
+    group: whole_building
+    adapter: heew
+    data_dir: ${PROJECT_ROOT}/datasets/raw/whole_building/heew/source
+    freq: 1h
+    seq_len: 168
+    pred_len: 24
+    steps_per_day: 24
+    steps_per_week: 168
+    exog_mode: onehot
+    exog_dim: 70
+    target_type: node
+    target_node: BN063
+    train_target_rotation: true
+    evaluate_all_nodes: false
+    batch_size: 8
+    feature_dim: 64
+    learning_rate: 0.0001
+    epochs: 60
+    patience: 12
+    train_samples_per_epoch: 100000
+    num_workers: 0
+    weather:
+      enabled: true
+      file: HEEW-figshare-28425647/cleaned data/Total_weather.csv
+      timestamp_type: components
+      variables:
+      - Temperature
+      - Dew Point
+      - Humidity
+      - Wind Speed
+      - Precip
+      bins: 5
+    semantic:
+      enabled: true
+      quality: group
+    graph:
+      top_k: 10
+      corr_weight: 1.0
+      semantic_weight: 0.5
+      hierarchy_weight: 0.75
+      hierarchy_source: heew_community
+    country: US
+  gefcom2012:
+    name: GEFCom2012 Load Dataset
+    group: grid_area
+    adapter: gefcom2012
+    data_dir: ${PROJECT_ROOT}/datasets/raw/grid_area/gefcom2012/source
+    freq: 1h
+    seq_len: 168
+    pred_len: 24
+    steps_per_day: 24
+    steps_per_week: 168
+    exog_mode: onehot
+    exog_dim: 45
+    target_type: node
+    target_node: '1'
+    train_target_rotation: true
+    evaluate_all_nodes: false
+    batch_size: 16
+    feature_dim: 64
+    learning_rate: 0.0001
+    epochs: 60
+    patience: 12
+    train_samples_per_epoch: 100000
+    num_workers: 0
+    semantic:
+      enabled: true
+      quality: identity
+    graph:
+      top_k: 10
+      corr_weight: 1.0
+      semantic_weight: 0.0
+      hierarchy_weight: 0.0
+    country: US
+  pjm:
+    name: PJM Hourly Load Dataset
+    group: grid_area
+    adapter: pjm
+    data_dir: ${PROJECT_ROOT}/datasets/raw/grid_area/pjm/source
+    freq: 1h
+    seq_len: 168
+    pred_len: 24
+    steps_per_day: 24
+    steps_per_week: 168
+    exog_mode: onehot
+    exog_dim: 45
+    target_type: node
+    target_node: PJMW
+    train_target_rotation: true
+    evaluate_all_nodes: false
+    batch_size: 16
+    feature_dim: 64
+    learning_rate: 0.0001
+    epochs: 60
+    patience: 12
+    train_samples_per_epoch: 100000
+    num_workers: 0
+    semantic:
+      enabled: true
+      quality: identity
+    graph:
+      top_k: 5
+      corr_weight: 1.0
+      semantic_weight: 0.0
+      hierarchy_weight: 0.0
+    country: US
+  eia930:
+    name: EIA-930 Hourly Electric Grid Monitor
+    group: grid_area
+    adapter: eia930
+    data_dir: ${PROJECT_ROOT}/datasets/raw/grid_area/eia930/source
+    freq: 1h
+    seq_len: 168
+    pred_len: 24
+    steps_per_day: 24
+    steps_per_week: 168
+    exog_mode: onehot
+    exog_dim: 45
+    target_type: node
+    target_node: SCEG-ALL
+    train_target_rotation: true
+    evaluate_all_nodes: false
+    batch_size: 8
+    feature_dim: 64
+    learning_rate: 0.0001
+    epochs: 60
+    patience: 12
+    train_samples_per_epoch: 100000
+    num_workers: 0
+    semantic:
+      enabled: true
+      quality: rich
+    graph:
+      top_k: 10
+      corr_weight: 1.0
+      semantic_weight: 0.5
+      hierarchy_weight: 0.5
+      hierarchy_source: eia_region
+    country: US
